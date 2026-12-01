@@ -8,19 +8,19 @@ let movies = [];
 const liked = loadLiked();
 
 // board.js : 상영 중 목록 불러오기(기본형)
-async function loadNowPlaying() {
+async function loadSearch(keyword) {
   const board = document.getElementById("board");
-  setState(board, "loading", "영화 목록을 불러오는 중입니다.");
+  setState(board, "loading", "검색 결과를 불러오는 중입니다.");
   try {
-    const data = await fetchJSON(tmdbUrl("movie/now_playing", { region: "KR" }));
+    const data = await fetchJSON(tmdbUrl("search/movie", { query: keyword }));
     setState(board, "done", "");
     movies = data.results.map(toMovie);
     refresh();
   } catch (err) {
-    setState(board, "error", "목록을 불러오지 못했습니다(" + err.message + ")");
+    setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
   }
 }
-loadNowPlaying();
+loadSearch();
 
 // TODO 필수 1: 이 renderCards를 #3의 renderCards로 바꾸기(평점 배지, 대체 표지, ♥ 버튼. 맨 아래 바꿔야 하는 4 곳)
 // renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
@@ -85,6 +85,38 @@ function refresh() {
 // ==== 이벤트 : 렌터 함수 밖, 맨 아래 한 곳에서 한 번씩 ====
 document.getElementById("sort").addEventListener("change", refresh);
 
+document.getElementById("q").addEventListener("keypress", (e) => {
+  if (e.key === "Enter") return;
+  const keyword = e.target.value.trim();
+  if (keyword === "") {
+    loadNowPlaying();
+  }  else {
+    loadSearch(keyword);
+  }
+});
+
+document.getElementById("board").addEventListener("click", (e) => {
+  const card = e.target.closest(".card");
+  if (!card) return;
+  const id = Number(card.getAttribute("data-id"));
+  if(e.target.closest(".like")){
+    const i = liked.indexOf(id);
+    if (i === -1){
+      liked.push(id);
+    } else {
+      liked.splice(i, 1);
+    }
+    saveLiked(liked);
+    refresh();
+    return;
+  }
+  location.href = "detail.html?id=" + id;
+});
+document.getElementById("clearLikes").addEventListener("click", () => {
+  likef.splice(0, likef.length);
+  saveLiked(likef);
+  refresh();
+});
 // TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
 // TODO 필수 3: #2의 sortBy와 #3의 getView로 정렬 2가지 이상(검색 결과에도 적용)
 // TODO 필수 5: #3의 찜(보드 클릭 리스너 하나)을 loadLiked, saveLiked와 영화 id로 옮기고 찜 모두 지우기 버튼
