@@ -8,6 +8,19 @@ let movies = [];
 const liked = loadLiked();
 
 // board.js : 상영 중 목록 불러오기(기본형)
+async function loadNowPlaying() {
+  const board = document.getElementById("board");
+  setState(board, "loading", "영화 목록을 불러오는 중입니다.");
+  try {
+    const data = await fetchJSON(tmdbUrl("movie/now_playing", { region: "KR" }));
+    setState(board, "done", "");
+    renderCards(data.results.map(toMovie));   // 0건이면 #3의 빈 결과 문구
+  } catch (err) {
+    setState(board, "error", "목록을 불러오지 못했습니다(" + err.message + ")");
+  }
+}
+loadNowPlaying();
+
 async function loadSearch(keyword) {
   const board = document.getElementById("board");
   setState(board, "loading", "검색 결과를 불러오는 중입니다.");
@@ -20,7 +33,6 @@ async function loadSearch(keyword) {
     setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
   }
 }
-loadNowPlaying();
 
 // TODO 필수 1: 이 renderCards를 #3의 renderCards로 바꾸기(평점 배지, 대체 표지, ♥ 버튼. 맨 아래 바꿔야 하는 4 곳)
 // renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
@@ -87,9 +99,7 @@ document.getElementById("sort").addEventListener("change", refresh);
 
 document.getElementById("q").addEventListener("keypress", (e) => {
   if (e.key !== "Enter") return;
-
   const keyword = e.target.value.trim();
-
   if (keyword === "") {
     loadNowPlaying();
   } else {
