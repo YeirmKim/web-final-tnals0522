@@ -20,7 +20,7 @@ async function loadSearch(keyword) {
     setState(board, "error", "검색 결과를 불러오지 못했습니다(" + err.message + ")");
   }
 }
-loadSearch();
+loadNowPlaying();
 
 // TODO 필수 1: 이 renderCards를 #3의 renderCards로 바꾸기(평점 배지, 대체 표지, ♥ 버튼. 맨 아래 바꿔야 하는 4 곳)
 // renderCards : 영화 배열 ⇒ 보드에 간단한 카드를 그림(반환값 없음). #3의 renderCards로 바꿀 자리입니다
@@ -86,11 +86,13 @@ function refresh() {
 document.getElementById("sort").addEventListener("change", refresh);
 
 document.getElementById("q").addEventListener("keypress", (e) => {
-  if (e.key === "Enter") return;
+  if (e.key !== "Enter") return;
+
   const keyword = e.target.value.trim();
+
   if (keyword === "") {
     loadNowPlaying();
-  }  else {
+  } else {
     loadSearch(keyword);
   }
 });
@@ -113,8 +115,8 @@ document.getElementById("board").addEventListener("click", (e) => {
   location.href = "detail.html?id=" + id;
 });
 document.getElementById("clearLikes").addEventListener("click", () => {
-  likef.splice(0, likef.length);
-  saveLiked(likef);
+  liked.splice(0, liked.length);
+  saveLiked(liked);
   refresh();
 });
 // TODO 필수 2: 검색창에서 Enter를 치면 tmdbUrl("search/movie", { query: 검색어 })로 다시 불러와 그리기
