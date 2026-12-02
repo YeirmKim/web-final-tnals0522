@@ -8,3 +8,163 @@
   border-radius: 10px;
   background: var(--surface);
 }
+
+
+body {
+  background: #ffffff;
+  color: #29243a;
+  font-family: Arial, sans-serif;
+}
+
+main {
+  width: 90%;
+  max-width: 1100px;
+  margin: 40px auto;
+}
+
+h1 {
+  text-align: center;
+  font-size: 42px;
+  color: #795bc1;
+}
+
+h2 {
+  color: #795bc1;
+  margin-top: 40px;
+}
+
+.intro {
+  text-align: center;
+  color: #777;
+  margin-bottom: 35px;
+}
+
+.search-area {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-area input {
+  flex: 1;
+  min-width: 0;
+  padding: 14px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  background: #fff;
+  color: #29243a;
+}
+
+.search-area button {
+  padding: 14px 22px;
+  border: none;
+  border-radius: 8px;
+  background: #8b6bd1;
+  color: white;
+  cursor: pointer;
+}
+
+.search-area button:hover {
+  background: #7050b5;
+}
+
+.message {
+  color: #777;
+}
+
+.movie-grid,
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 20px;
+}
+
+.movie-card,
+.music-card {
+  padding: 15px;
+  background: #f7f5fc;
+  border: 1px solid #eee9f8;
+  border-radius: 12px;
+}
+
+.movie-card img,
+.music-card img {
+  width: 100%;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.movie-card img {
+  aspect-ratio: 2 / 3;
+}
+
+.music-card img {
+  aspect-ratio: 1 / 1;
+}
+
+.movie-card h3,
+.music-card h3 {
+  font-size: 16px;
+  color: #29243a;
+}
+
+.movie-card p,
+.music-card p {
+  color: #777;
+  font-size: 14px;
+}
+
+.movie-card button {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 7px;
+  background: #8b6bd1;
+  color: white;
+  cursor: pointer;
+}
+
+.selected-movie {
+  padding: 20px;
+  border-radius: 12px;
+  background: #f7f5fc;
+  border: 1px solid #eee9f8;
+  color: #777;
+}
+
+.selected-content {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+}
+
+.selected-content img {
+  width: 130px;
+  border-radius: 8px;
+}
+
+.music-card audio {
+  width: 100%;
+  margin-top: 10px;
+}
+
+.music-card a {
+  display: inline-block;
+  margin-top: 12px;
+  color: #795bc1;
+}
+
+@media (max-width: 600px) {
+  h1 {
+    font-size: 30px;
+  }
+
+  .search-area {
+    flex-direction: column;
+  }
+
+  .selected-content img {
+    width: 100px;
+  }
+}
+
